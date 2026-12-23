@@ -1,0 +1,49 @@
+{
+  "name": "meridian",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A read-only web UI for ChronoDB",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "start": "node server/main.mjs",
+    "lint": "eslint .",
+    "test": "node --test",
+    "proto": "cp ../chronodb/proto/chronodb/v1/chronodb.proto proto/chronodb/v1/chronodb.proto"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.4",
+    "@grpc/proto-loader": "^0.7.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@radix-ui/react-popover": "^1.4.1",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tanstack/react-query": "^5.99.0",
+    "@types/cytoscape": "^3.21.9",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "cytoscape": "^3.33.2",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "lucide-react": "^1.8.0",
+    "motion": "^15.0.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^6.30.3",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^8.0.4"
+  }
+}

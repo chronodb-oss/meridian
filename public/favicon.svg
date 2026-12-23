@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><title>ChronoDB</title>
+<rect x="0" y="0" width="128" height="128" rx="30" fill="#10161D" stroke="none" stroke-width="1.5" />
+<path d="M70.95 31.29A33.44 33.44 0 1 0 87.65 87.65" fill="none" stroke="#EDF1F5" stroke-width="10.56" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M64.00 64.00L87.65 40.35" fill="none" stroke="#F5A254" stroke-width="6.16" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="64" cy="64" r="7.48" fill="#F5A254" stroke="none" stroke-width="0"/>
+<circle cx="87.6457" cy="40.3543" r="10.12" fill="#F5A254" stroke="none" stroke-width="0"/>
+</svg>

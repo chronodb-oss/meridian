@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+
+/* A warm page, near-black ink and hairlines. Orange is kept for one thing: a clock that is set to
+   the past. Relations have their own colors, see lib/relations.ts. */
+@theme {
+  --color-page: #f8f8f6;
+  --color-panel: #fdfdfc;
+  --color-sunken: #f1f1ee;
+  --color-line: #e9e9e7;
+  --color-line-strong: #d6d6d2;
+  --color-ink: #0a0a0a;
+  --color-muted: #5f6166;
+  --color-faint: #74777d;
+  --color-past: #f5a254;
+  --color-past-soft: #fdf0e2;
+  --color-past-ink: #8a4a08;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fcefed;
+  --color-gone: #c9c9c4;
+
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+
+  /* Soft and layered: a hairline, a contact shadow and a wide faint one. */
+  --shadow-card: 0 0 0 1px rgb(10 10 10 / 0.055), 0 1px 2px rgb(10 10 10 / 0.03), 0 12px 32px -16px rgb(10 10 10 / 0.12);
+  --shadow-lift: 0 0 0 1px rgb(10 10 10 / 0.07), 0 2px 4px rgb(10 10 10 / 0.04), 0 20px 40px -16px rgb(10 10 10 / 0.2);
+  --shadow-float: 0 0 0 1px rgb(10 10 10 / 0.06), 0 2px 6px rgb(10 10 10 / 0.04), 0 24px 48px -12px rgb(10 10 10 / 0.22);
+
+  /* Things that arrive slow down gently. Only small things, such as badges, spring. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+
+  /* `backwards` and not `both`: a finished animation must not leave a stacking context behind. */
+  --animate-rise: rise 0.55s var(--ease-soft) backwards;
+  --animate-row: row 0.4s var(--ease-soft) backwards;
+  --animate-pop: pop 0.42s var(--ease-spring) backwards;
+  --animate-digit: digit 0.6s var(--ease-soft) backwards;
+  --animate-grow: grow 0.8s var(--ease-soft) backwards;
+  --animate-reveal: reveal 1.4s var(--ease-soft) backwards;
+  --animate-open: pop 0.2s var(--ease-soft) backwards;
+  --animate-close: leave 0.12s ease-in forwards;
+  --animate-breathe: breathe 2.6s ease-out infinite;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-past-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+@utility display {
+  font-weight: 525;
+  letter-spacing: -0.03em;
+}
+
+/* Set by order() in lib/motion.ts. Items after the 16th arrive together, so long lists do not drag. */
+@utility in-order {
+  animation-delay: calc(min(var(--order, 0), 16) * 28ms);
+}
+
+@utility dots {
+  background-image: radial-gradient(rgb(10 10 10 / 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@utility skeleton {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-sunken) 30%, var(--color-line) 50%, var(--color-sunken) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* A line under a sticky header that shows once something has scrolled under it. */
+@utility scroll-line {
+  border-bottom: 1px solid transparent;
+  @supports (animation-timeline: scroll()) {
+    animation: line linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 32px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes row {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.97);
+  }
+}
+@keyframes digit {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}
+@keyframes grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 99px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 99px);
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes breathe {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes line {
+  to {
+    border-color: var(--color-line);
+  }
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The small drawings in components/Art.tsx. */
+@keyframes art-sweep {
+  0%,
+  8% {
+    transform: translateX(0);
+  }
+  46%,
+  58% {
+    transform: translateX(118px);
+  }
+  96%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes art-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.15);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes art-lit {
+  0%,
+  12% {
+    fill: var(--color-gone);
+  }
+  24%,
+  70% {
+    fill: var(--color-ink);
+  }
+  100% {
+    fill: var(--color-gone);
+  }
+}
+@keyframes art-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes art-down {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  45%,
+  80% {
+    transform: translateY(22px);
+  }
+  95%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes art-up {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  45%,
+  80% {
+    transform: translateY(-22px);
+  }
+  95%,
+  100% {
+    transform: translateY(0);
+  }
+}
