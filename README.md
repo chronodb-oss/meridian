@@ -21,7 +21,13 @@ The clocks are part of the address, so a link shows someone else the same view. 
 
 The quickest way to try it is the [Compose file in the ChronoDB repository](https://github.com/chronodb-oss/chronodb#with-docker-and-a-web-ui), which starts ChronoDB and Meridian together.
 
-To look at a `chronod` that is already running on this machine, you need Node.js 20.19 or later:
+To look at a `chronod` that is already running on this machine, with Docker Desktop:
+
+```bash
+docker run --rm -p 127.0.0.1:3000:3000 -e CHRONODB_GRPC_ADDR=host.docker.internal:50051 -e ALLOWED_HOSTS=localhost,127.0.0.1 chronodboss/meridian:0.1
+```
+
+Or from source, with Node.js 20.19 or later:
 
 ```bash
 npm ci
@@ -29,14 +35,7 @@ npm run build
 npm start
 ```
 
-Then open http://127.0.0.1:3000/ui/.
-
-Or with Docker Desktop:
-
-```bash
-docker build -t meridian .
-docker run --rm -p 127.0.0.1:3000:3000 -e CHRONODB_GRPC_ADDR=host.docker.internal:50051 -e ALLOWED_HOSTS=localhost,127.0.0.1 meridian
-```
+Either way, open http://127.0.0.1:3000/ui/.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
