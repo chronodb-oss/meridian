@@ -17,21 +17,11 @@ Two clocks at the top of each screen set the time to look at:
 
 The clocks are part of the address, so a link shows someone else the same view. All times are in UTC.
 
-## Run it with Docker
+## Run it
 
-This starts ChronoDB and Meridian together. You need nothing but Docker.
+The quickest way to try it is the [Compose file in the ChronoDB repository](https://github.com/chronodb-oss/chronodb#with-docker-and-a-web-ui), which starts ChronoDB and Meridian together.
 
-```bash
-docker compose up --build --wait
-```
-
-Then open http://localhost:3000/ui/. ChronoDB listens on `localhost:50051` for your own code. Both are open to your computer only. The data stays in a Docker volume when you stop them with `docker compose down`; adding `--volumes` deletes it.
-
-Set `CHRONODB_PASSWORD` to protect ChronoDB with a password, and `MERIDIAN_PORT` or `CHRONODB_PORT` if a port is taken.
-
-## Run it with Node.js
-
-You need Node.js 20.19 or later and a running `chronod`.
+To look at a `chronod` that is already running on this machine, you need Node.js 20.19 or later:
 
 ```bash
 npm ci
@@ -40,6 +30,13 @@ npm start
 ```
 
 Then open http://127.0.0.1:3000/ui/.
+
+Or with Docker Desktop:
+
+```bash
+docker build -t meridian .
+docker run --rm -p 127.0.0.1:3000:3000 -e CHRONODB_GRPC_ADDR=host.docker.internal:50051 -e ALLOWED_HOSTS=localhost,127.0.0.1 meridian
+```
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
